@@ -19,7 +19,7 @@
 .opportunity-links a:hover{background:var(--green);border-color:var(--green);color:#fff}
 .opportunity-section{padding:58px 0;background:#f0f4ef}
 .opportunity-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.opportunity-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 16px;min-height:150px;scroll-margin-top:150px}
+.opportunity-card-link{display:block;color:inherit;text-decoration:none;border-radius:15px;transition:transform .2s,box-shadow .2s}.opportunity-card-link:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.opportunity-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 16px;min-height:150px;scroll-margin-top:150px;height:100%}
 .opportunity-card .symbol{font-size:25px;margin-bottom:12px}
 .opportunity-card h3{font-size:14px;margin:0 0 7px;color:var(--green)}
 .opportunity-card p{font-size:11px;line-height:1.55;color:var(--muted);margin:0}
@@ -32,18 +32,6 @@
 <body>
 <div class="topbar"><div class="wrap"><span>PROPERTY DISCOVERY MADE SIMPLE</span><span>South Africa · Buy · Rent · Sell · Invest</span></div></div>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#"><span class="brandmark">P</span> PropertyLink<span style="color:var(--lime)">.</span></a><nav class="navlinks" id="navlinks"><a href="#properties">PROPERTIES</a><a href="#how">HOW IT WORKS</a><a href="#agents">FOR AGENTS</a><a href="#landlords">FOR LANDLORDS</a><a href="#faq">FAQ</a></nav><div class="navactions"><button class="btn btn-outline" onclick="openModal('login')">LOGIN</button><button class="btn btn-primary" onclick="openModal('agent')">JOIN AS AN AGENT</button><button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Open menu">☰</button></div></div></header>
-<nav class="opportunity-nav" aria-label="Development and rural opportunities">
-  <div class="wrap">
-    <span class="opportunity-label">More opportunities</span>
-    <div class="opportunity-links">
-      <a href="modern-homes.html">Modern Homes</a>
-      <a href="fishing-dams.html">Fishing Dams</a>
-      <a href="chicken-houses.html">Chicken Houses</a>
-      <a href="mining-machinery.html">Mining Machinery</a>
-      <a href="livestock-machinery.html">Livestock Machinery</a>
-    </div>
-  </div>
-</nav>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A better way to find property</div><h1>Your next move<br>starts right here.</h1><p>Discover homes, apartments, commercial spaces and land across South Africa. Tell us what you need and connect with property professionals who can help.</p><div class="hero-points"><span>Local property matches</span><span>Direct agent connections</span><span>Free customer requests</span></div></div>
 <div class="searchbox"><h3>Tell us what you're looking for</h3><p>Share a few details and start your property search.</p><div class="tabs"><button class="active" type="button" onclick="setPurpose('Buy',this)">Buy</button><button type="button" onclick="setPurpose('Rent',this)">Rent</button><button type="button" onclick="setPurpose('Commercial',this)">Commercial</button></div><form id="propertyRequest"><input type="hidden" name="purpose" id="purpose" value="Buy"><div class="field"><label>PROPERTY TYPE</label><select name="type"><option>House</option><option>Apartment</option><option>Townhouse</option><option>Vacant land</option><option>Commercial property</option><option>Industrial / warehouse</option></select></div><div class="field"><label>AREA OR CITY</label><input name="area" required placeholder="e.g. Johannesburg, Cape Town, Durban"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="field"><label>MINIMUM BUDGET (R)</label><input name="minBudget" type="number" placeholder="500000"></div><div class="field"><label>MAXIMUM BUDGET (R)</label><input name="maxBudget" type="number" placeholder="2500000"></div></div><button class="btn btn-dark" type="submit">FIND MY PROPERTY MATCHES →</button><p class="notice" style="margin:12px 0 0">This is a front-end preview. Enquiry delivery will be activated when the backend is connected.</p></form></div></div></section>
@@ -55,14 +43,14 @@
 <section class="opportunity-section" aria-labelledby="opportunity-title">
   <div class="wrap">
     <div class="section-head">
-      <div><div class="kicker">Beyond property</div><h2 id="opportunity-title">Development, farming and industry</h2><p>Explore additional opportunities in housing, aquaculture, poultry, mining and livestock operations.</p></div>
+      <div><div class="kicker">A separate KIN menu</div><h2 id="opportunity-title">More Opportunities</h2><p>Explore housing, fishing, poultry, mining and livestock opportunities. Select a category to open its dedicated page.</p></div>
     </div>
     <div class="opportunity-grid">
-      <article class="opportunity-card" id="modern-homes"><div class="symbol" aria-hidden="true">⌂</div><h3>Modern Homes</h3><p>Contemporary houses, residential developments and housing projects.</p></article>
-      <article class="opportunity-card" id="fishing-dams"><div class="symbol" aria-hidden="true">🐟</div><h3>Fishing Dams</h3><p>Fish-farming dams, aquaculture facilities and water-based projects.</p></article>
-      <article class="opportunity-card" id="chicken-houses"><div class="symbol" aria-hidden="true">🐓</div><h3>Chicken Houses</h3><p>Poultry housing, nesting systems and chicken-farming facilities.</p></article>
-      <article class="opportunity-card" id="mining-machinery"><div class="symbol" aria-hidden="true">⚙</div><h3>Mining Machinery</h3><p>Equipment and machinery for mining operations and processing.</p></article>
-      <article class="opportunity-card" id="livestock-machinery"><div class="symbol" aria-hidden="true">🚜</div><h3>Livestock Machinery</h3><p>Livestock handling, feeding and farm-operation machinery.</p></article>
+      <a class="opportunity-card-link" href="modern-homes.html"><article class="opportunity-card"><div class="symbol" aria-hidden="true">⌂</div><h3>Modern Homes</h3><p>Contemporary houses, residential developments and housing projects.</p></article></a>
+      <a class="opportunity-card-link" href="fishing-dams.html"><article class="opportunity-card"><div class="symbol" aria-hidden="true">🐟</div><h3>Fishing Dams</h3><p>Fish-farming dams, aquaculture facilities and water-based projects.</p></article></a>
+      <a class="opportunity-card-link" href="chicken-houses.html"><article class="opportunity-card"><div class="symbol" aria-hidden="true">🐓</div><h3>Chicken Houses</h3><p>Poultry housing, nesting systems and chicken-farming facilities.</p></article></a>
+      <a class="opportunity-card-link" href="mining-machinery.html"><article class="opportunity-card"><div class="symbol" aria-hidden="true">⚙</div><h3>Mining Machinery</h3><p>Equipment and machinery for mining operations and processing.</p></article></a>
+      <a class="opportunity-card-link" href="livestock-machinery.html"><article class="opportunity-card"><div class="symbol" aria-hidden="true">🚜</div><h3>Livestock Machinery</h3><p>Livestock handling, feeding and farm-operation machinery.</p></article></a>
     </div>
   </div>
 </section>
